@@ -24,3 +24,24 @@ Game & Technical Requirements:
 4. **PS1-Style Minimalist HUD & `lil-gui` (`index.html` & `main.js`):**
    - Crisp angular WipEout-style HUD showing `SPEED (KM/H)`, `LAP 1/3`, `LAP TIME`, `BEST LAP`, and a `BOOST` indicator.
    - Floating `lil-gui` panel to tweak `Top Speed`, `Hover Stiffness`, `Air-Brake Grip`, and `Bloom Strength`, plus a `Reset Race` button.
+
+---
+
+## Upgrade Path (Phase 2 — Authentic 1995 PS1 Edition)
+
+Upgrade our existing game in `./fig-004/` so it looks, sounds, and handles much closer to the original 1995 PlayStation 1 "WipEout", while keeping all files under 350 lines and following AGENTS.md strictly:
+
+1. **Authentic PS1 Visual Mode & Track Polish (`track.js`, `effects.js`, `main.js`):**
+   - Add a `PS1 Retro Mode` toggle in `lil-gui` (ON by default) that renders at a crisp low internal resolution (`640x480` scaled to fullscreen with CSS `image-rendering: pixelated`), disables anti-aliasing, uses `flatShading: true` vertex-lit low-poly geometry, and adds classic PS1 horizon distance fog (`THREE.Fog`).
+   - Add a floating Start/Finish gantry arch with holographic lights, trackside chevron billboards, and distinct blue `SPEED` chevrons + red/gold `WEAPON` pads (`X` grid) embedded in the track.
+
+2. **Craft Select, Weapons & Heavier WipEout Physics (`ship.js`, `config.js`):**
+   - Add 4 classic-inspired team liveries/stats selectable before race start or in `lil-gui` (Agile Blue/Yellow, Balanced Red/White, Heavy Purple/Gold, High-Speed White/Blue).
+   - Add a `SHIELD` energy bar (`0–100%`) that drains on wall scrapes (with metallic spark bursts) and recharges when passing through the pit lane / start gantry.
+   - Driving over a `WEAPON` pad grants a random pickup (`ROCKET`, `TURBO`, or `SHIELD`), fired with `Space` (rockets fly forward along the track spline and slow down rival ships on hit).
+
+3. **The Designers Republic-Inspired Vector HUD & Minimap (`index.html`, `main.js`):**
+   - Upgrade the HUD to a bold 90s geometric vector layout with a curved SVG speed/thrust arc, `SHIELD` bar, `POSITION 1/3`, `LAP 1/3`, active weapon badge, and a live 2D SVG top-down **Track Minimap** plotting the spline and moving dots for player + AI rivals.
+
+4. **Procedural 138 BPM Techno Soundtrack & Turbine Engine (`audio.js`):**
+   - Add a new `< 350`-line `audio.js` module using the native Web Audio API (unlocked on first keypress/click) with a velocity-pitched anti-gravity engine hum, wall-scrape noise, weapon fire SFX, and a toggleable 138 BPM 90s acid/breakbeat synth loop.
