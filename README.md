@@ -4,6 +4,17 @@ A curated collection of challenging prompts used to evaluate the code generation
 
 > Inspired by [karminski/awesome-llm-benchmark-prompts](https://github.com/karminski/awesome-llm-benchmark-prompts).
 
+## Base Environment & `AGENTS.md` Rules
+
+All benchmark prompts in this repository are evaluated inside a shared sandbox/deployment environment governed by **[`AGENTS.md`](./AGENTS.md)**. Models are expected to follow its rules strictly alongside each prompt:
+
+- **Live Auto-Sync Deployment:** Projects saved into a named subfolder (e.g. `./fig-004/`) automatically sync via `unsloth-websync.service` to `/home/michiel/web-projects/` (SSHFS mount to the homelab web server) and go live at `https://portal.mwbreur.eu/unsloth/<subfolder>/`.
+- **Local Vendor Modules Only (No CDNs):** Pre-installed under `/unsloth/vendor/` (`three` r187 + `addons/`, `cannon-es`, `lil-gui`, `gsap`) and loaded via a strict `<script type="importmap">`.
+- **Modern Three.js r187 APIs:** `THREE.Timer` (no deprecated `THREE.Clock`), `THREE.SRGBColorSpace`, and `OutputPass` at the end of `EffectComposer` chains.
+- **Strict Modularity & Completeness:** Every ES module kept under **350 lines**, written completely top-to-bottom with inline SVG favicons and no infinite retry loops.
+
+See the full base instruction file in **[`AGENTS.md`](./AGENTS.md)**.
+
 ## Benchmark Scenarios
 
 | Prompt | Description | Capabilities Tested |
