@@ -1,7 +1,7 @@
 Relativistic Black Hole Simulation — Gargantua (WebGPU & WGSL)
 --------------------------------------------------------------
 
-Build a real-time, interactive, movie-grade relativistic black hole simulation (inspired by Kip Thorne's Interstellar Gargantua render) using WebGPU and WGSL, targeting 60–100 FPS with interactive camera controls and a multi-pass HDR bloom pipeline.
+Build a real-time, interactive, movie-grade relativistic black hole simulation (inspired by Kip Thorne's Interstellar Gargantua render) using WebGPU and WGSL, complete with interactive camera controls and a multi-pass HDR bloom pipeline.
 
 1. Architecture & WebGPU Pipeline (bh_webgpu.js)
 
@@ -14,13 +14,14 @@ Build a real-time, interactive, movie-grade relativistic black hole simulation (
 	3. Run a final composite + ACES filmic tone mapping pass that combines HDR scene + bloom + a subtle horizontal anamorphic lens streak for pixels above 3.5 luminance.
 	4. WGSL Control-Flow Rule: Inside any conditional branch (such as the anamorphic luminance threshold if), always use textureSampleLevel(tex, samp, uv, 0.0) instead of textureSample() so WGSL uniform control-flow validation never fails.
 • Interactive Controls:
-	• Mouse / Touch Drag: Smoothly orbit camera yaw and pitch with damping (flip vertical uv.y = -uv.y so WebGPU top-left fragCoord renders right-side up, with default grazing pitch ~5° above the equatorial plane and camera distance ~16 R_s).
+	• Mouse / Touch Drag: Smoothly orbit camera yaw and pitch with damping (flip vertical uv.y = -uv.y so WebGPU top-left fragCoord renders right-side up, with default grazing pitch ~5° above the equatorial plane and default camera distance ~15.5 * R_s so the full top and bottom lensed arches frame cleanly on load).
 	• Scroll Wheel: Zoom camera distance smoothly.
 	• Hotkeys & HUD: +/- for Black Hole Mass, Space to pause/resume, R to reset camera, plus on-canvas controls for Mass, Spin (0.0–0.99), and Exposure.
 
 2. Relativistic Physics & Shader (bh_blackhole.wgsl)
 
-• 2x2 Sub-Pixel Supersampling (RGSS): Trace 4 jittered rays per pixel (or adaptive 2x2 RGSS) for razor-sharp, alias-free photon rings and zero step-banding.
+• 2x2 Sub-Pixel Supersampling (RGSS) + IGN Ray-Start Jitter:
+	• Trace 4 rotated-grid sub-pixel rays per pixel AND apply Interleaved Gradient Noise (IGN) ray-start jitter (let jitter = fract(52.9829189 * fract(dot(fragCoord.xy, vec2<f32>(0.06711056, 0.00583715)))); pos += dir * dt * jitter;) before the raymarching loop so grazing volumetric slab boundaries dissolve into smooth volumetric gas without dotted stair-stepping.
 • Kerr Geodesic Raymarching & Frame-Dragging:
 	• Step rays adaptively (dt_min = 0.012 near r < 2.5 R_s, dt_max = 0.045 in the far field, ~260–320 max steps) with gravitational bending acc = -1.5 * h2 * pos / pow(r2, 2.5).
 	• Add Lense-Thirring frame-dragging driven by spin (a): apply azimuthal drag omega_drag = 2.0 * a / (r * r * r + a * a * r + 2.0 * a * a) so high spin asymmetrically flattens the left side of the black hole shadow into the iconic D-shaped Gargantua silhouette and pulls the ISCO (r_isco) inward.
