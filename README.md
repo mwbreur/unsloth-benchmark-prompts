@@ -30,6 +30,10 @@ Each prompt lives in [`prompts/`](./prompts/) as a standalone Markdown file, pre
 
 To test a model, copy the prompt from any file in [`prompts/`](./prompts/) and run it against your model or coding agent.
 
+## Security
+
+Please see [SECURITY.md](SECURITY.md) for private vulnerability reporting and safe-testing guidance.
+
 ## License
 
 [MIT](./LICENSE)
