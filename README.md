@@ -6,14 +6,30 @@ A curated collection of challenging prompts used to evaluate the code generation
 
 ## Base Environment & `AGENTS.md` Rules
 
-All benchmark prompts in this repository are evaluated inside a shared sandbox/deployment environment governed by **[`AGENTS.md`](./AGENTS.md)**. Models are expected to follow its rules strictly alongside each prompt:
+The prompts were originally evaluated inside a shared sandbox/deployment
+environment governed by **[`AGENTS.md`](./AGENTS.md)**, and models were
+expected to follow its rules strictly alongside each prompt. In short, that
+file asks for:
 
-- **Live Auto-Sync Deployment:** Projects saved into a named subfolder (e.g. `./fig-004/`) automatically sync via `unsloth-websync.service` to `/home/michiel/web-projects/` (SSHFS mount to the homelab web server) and go live at `https://portal.mwbreur.eu/unsloth/<subfolder>/`.
-- **Local Vendor Modules Only (No CDNs):** Pre-installed under `/unsloth/vendor/` (`three` r187 + `addons/`, `cannon-es`, `lil-gui`, `gsap`) and loaded via a strict `<script type="importmap">`.
-- **Modern Three.js r187 APIs:** `THREE.Timer` (no deprecated `THREE.Clock`), `THREE.SRGBColorSpace`, and `OutputPass` at the end of `EffectComposer` chains.
-- **Strict Modularity & Completeness:** Every ES module kept under **350 lines**, written completely top-to-bottom with inline SVG favicons and no infinite retry loops.
+- **Complete, verifiable delivery:** each generated project in its own named
+  subfolder, with a concise README (setup, controls, dependencies, known
+  limitations), verified by inspecting the source and running available
+  checks — and honest about it when a runtime or browser is unavailable.
+- **The environment's own dependencies:** prefer the dependency versions and
+  local vendor assets the task environment provides; do not download or
+  duplicate vendor libraries, and do not use external CDNs when local
+  dependencies are required. Use current APIs for the version actually
+  provided.
+- **Focused, complete modules:** small ES modules split by concern, written
+  completely top-to-bottom with no placeholders and no unbounded retry
+  loops, with measurable acceptance criteria where practical.
 
-See the full base instruction file in **[`AGENTS.md`](./AGENTS.md)**.
+The individual prompt files are preserved as used in live evaluations, so
+some still mention the original local setup (vendor paths, deployment
+targets, specific library versions). Treat those as part of the benchmark
+input: adapt the paths and versions to your own environment when you run a
+prompt elsewhere. See the full base instruction file in
+**[`AGENTS.md`](./AGENTS.md)**.
 
 ## Benchmark Scenarios
 
@@ -28,7 +44,14 @@ See the full base instruction file in **[`AGENTS.md`](./AGENTS.md)**.
 
 Each prompt lives in [`prompts/`](./prompts/) as a standalone Markdown file, preserved verbatim as used in live model evaluations (including local directory targets, `AGENTS.md` constraints, and local vendor import-map paths).
 
-To test a model, copy the prompt from any file in [`prompts/`](./prompts/) and run it against your model or coding agent.
+To test a model, copy the prompt from any file in [`prompts/`](./prompts/) and run it against your model or coding agent. If the prompt references local paths, vendor modules or a deployment target from the original setup, point those at your own equivalents first — the interesting part is what the model builds, not whose folder it lands in.
+
+## Contributing
+
+New prompts, fixes to existing ones, and notes on how a prompt behaved on a
+model you tried are all welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md)
+and the [Code of Conduct](./CODE_OF_CONDUCT.md). Changes are recorded in
+[CHANGELOG.md](./CHANGELOG.md).
 
 ## Security
 

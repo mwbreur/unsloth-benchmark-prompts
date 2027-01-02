@@ -1,0 +1,23 @@
+name: Prompt suggestion
+description: Suggest a new benchmark prompt, or a change to an existing one
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What should the model build?
+      description: The task in a few sentences — what gets built, and what makes it hard?
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Capabilities tested
+      description: e.g. 3D graphics, physics, audio, shader work, modular architecture.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Have you run it against a model?
+      description: Which model/version, and how did it do? "Not run yet" is fine — just say so.
