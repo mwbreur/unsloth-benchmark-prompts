@@ -1,0 +1,24 @@
+name: Bug report
+description: A prompt, link or instruction in this repo is wrong or broken
+labels: ["bug"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which prompt or file?
+      placeholder: "prompts/prompt-fig-003-cybernetic-newtons-cradle.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Broken link, contradictory instruction, outdated API, … Never paste credentials or private host details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual
+    validations:
+      required: true
